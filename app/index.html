@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestEgg — Household Budget</title>
+<meta name="description" content="NestEgg is a household budget planner that runs entirely offline: track income and spending, set category budgets, save toward goals, and see where every dollar goes.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="18" r="11" fill="#E9A13B"/><path d="M7 20 Q16 8 25 20 Q16 26 7 20Z" fill="#1E4D3B"/><circle cx="12.5" cy="16.5" r="1.6" fill="#FBF7EF"/><circle cx="19.5" cy="16.5" r="1.6" fill="#FBF7EF"/></svg>
+    </span>
+    <span class="brand-name">NestEgg</span>
+    <span class="brand-sub">household budget</span>
+  </a>
+  <nav class="mainnav" aria-label="Sections">
+    <a href="#/" data-route="dashboard">Dashboard</a>
+    <a href="#/transactions" data-route="transactions">Transactions</a>
+    <a href="#/budgets" data-route="budgets">Budgets</a>
+    <a href="#/goals" data-route="goals">Goals</a>
+    <a href="#/reports" data-route="reports">Reports</a>
+    <a href="#/settings" data-route="settings">Settings</a>
+  </nav>
+  <div class="topbar-month">
+    <button id="month-prev" type="button" aria-label="Previous month">&#8249;</button>
+    <span id="month-label">November 2026</span>
+    <button id="month-next" type="button" aria-label="Next month">&#8250;</button>
+  </div>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer class="sitefoot">
+  <p><strong>NestEgg</strong> keeps your household budget on your own device. Every figure you see is stored in this browser only — nothing leaves it, and the site works with no network at all.</p>
+  <p class="foot-links"><a href="#/transactions">Add a transaction</a> · <a href="#/budgets">Set a budget</a> · <a href="#/goals">Start a goal</a> · <a href="#/reports">See the reports</a></p>
+</footer>
+</body>
+</html>
