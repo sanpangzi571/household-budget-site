@@ -17,7 +17,7 @@
 // /output, for example:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -52,9 +52,14 @@ function stageDirectory(name) {
 }
 
 // Start from an empty output directory so a stale file from an earlier run
-// can never ride along into the entry.
-rmSync(outputDir, { recursive: true, force: true });
+// can never ride along into the entry. Only the contents are cleared, never
+// the directory itself: in the grader /output is a mounted volume and the
+// run may not remove it (an rmSync of the directory itself throws EPERM
+// there and the whole run exits 1 before anything is staged).
 mkdirSync(outputDir, { recursive: true });
+for (const name of readdirSync(outputDir)) {
+  rmSync(join(outputDir, name), { recursive: true, force: true });
+}
 
 stageDirectory('app');
 stageDirectory('screenshots');
